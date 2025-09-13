@@ -1,0 +1,592 @@
+/* Phone App Styles - Mobile-Optimized */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease;
+}
+
+.app-container {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Screen Management */
+.screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.screen.hidden {
+    display: none;
+}
+
+.screen-header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.screen-header h1 {
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 8px;
+}
+
+.screen-header h2 {
+    font-size: 1.8rem;
+    font-weight: 300;
+    margin-bottom: 8px;
+}
+
+.screen-header p {
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+.back-btn {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Connection Methods */
+.connection-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.method-btn {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.method-btn:hover:not(:disabled) {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.method-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.method-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.method-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.method-subtitle {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Setup Requirements */
+.setup-requirements {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 16px;
+    color: white;
+}
+
+.setup-requirements h4 {
+    margin-bottom: 12px;
+    color: white;
+}
+
+.setup-requirements ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.setup-requirements li {
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.setup-requirements li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #27ae60;
+    font-weight: bold;
+}
+
+/* Manual Connection Form */
+.manual-form {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.connection-help {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 20px;
+    border-left: 4px solid #007bff;
+}
+
+.connection-help p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Connecting Screen */
+.connecting-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    text-align: center;
+    color: white;
+    padding: 40px 0;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.connecting-status p {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.connection-details {
+    font-family: monospace;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Connection Status */
+.connection-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.status-dot.online {
+    background-color: #27ae60;
+    box-shadow: 0 0 8px rgba(39, 174, 96, 0.5);
+}
+
+.status-dot.offline {
+    background-color: #e74c3c;
+}
+
+.status-dot.connecting {
+    background-color: #f39c12;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Pairing Instructions */
+.pairing-instructions {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.instruction-step {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #eee;
+}
+
+.instruction-step:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.step-number {
+    width: 32px;
+    height: 32px;
+    background: #007bff;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 16px;
+    flex-shrink: 0;
+}
+
+.step-text {
+    flex: 1;
+    color: #333;
+    font-size: 1rem;
+}
+
+/* Pairing Status */
+.pairing-status {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.pairing-status.listening {
+    background: rgba(39, 174, 96, 0.2);
+    border: 2px solid rgba(39, 174, 96, 0.5);
+}
+
+.pairing-status.success {
+    background: rgba(39, 174, 96, 0.3);
+    border: 2px solid rgba(39, 174, 96, 0.7);
+}
+
+.pairing-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Control Panel */
+.control-panel {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.control-panel h3 {
+    margin-bottom: 16px;
+    color: #333;
+    text-align: center;
+}
+
+.color-buttons, .action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.control-btn {
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+/* Color Buttons */
+.color-btn.red {
+    background: #e74c3c;
+    color: white;
+}
+
+.color-btn.red:hover {
+    background: #c0392b;
+}
+
+.color-btn.blue {
+    background: #3498db;
+    color: white;
+}
+
+.color-btn.blue:hover {
+    background: #2980b9;
+}
+
+.color-btn.green {
+    background: #27ae60;
+    color: white;
+}
+
+.color-btn.green:hover {
+    background: #229954;
+}
+
+.color-btn.yellow {
+    background: #f1c40f;
+    color: #333;
+}
+
+.color-btn.yellow:hover {
+    background: #f39c12;
+}
+
+/* Action Buttons */
+.action-btn {
+    background: #6c757d;
+    color: white;
+}
+
+.action-btn:hover {
+    background: #5a6268;
+}
+
+/* Session Info */
+.session-info {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+.session-info p {
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.session-info p:last-child {
+    margin-bottom: 0;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    width: 100%;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #007bff;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #0056b3;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #545b62;
+}
+
+.btn-success {
+    background: #28a745;
+    color: white;
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #1e7e34;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #bd2130;
+}
+
+.btn-large {
+    padding: 16px 32px;
+    font-size: 18px;
+}
+
+/* Status Bar */
+.status-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 16px;
+    text-align: center;
+    font-size: 0.9rem;
+    z-index: 1000;
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 360px) {
+    .screen {
+        padding: 16px;
+    }
+    
+    .screen-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .screen-header h2 {
+        font-size: 1.6rem;
+    }
+    
+    .method-btn {
+        padding: 16px;
+    }
+    
+    .manual-form {
+        padding: 20px;
+    }
+    
+    .control-panel {
+        padding: 20px;
+    }
+}
+
+@media (min-width: 480px) {
+    .app-container {
+        max-width: 480px;
+        margin: 0 auto;
+    }
+    
+    .color-buttons {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+}
+
+/* iOS Specific Adjustments */
+@supports (-webkit-touch-callout: none) {
+    .app-container {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    
+    .status-bar {
+        bottom: env(safe-area-inset-bottom);
+    }
+}
+

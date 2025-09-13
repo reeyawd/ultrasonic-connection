@@ -1,0 +1,31 @@
+{
+  "name": "ultrasonic-connection",
+  "version": "1.0.0",
+  "description": "Cross-device ultrasonic pairing proof of concept",
+  "main": "server/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "concurrently \"npm run server\" \"npm run computer\" \"npm run phone\"",
+    "server": "node server/index.js",
+    "computer": "cd computer-app && npx live-server --port=3000 --host=0.0.0.0 --no-browser",
+    "phone": "cd phone-app && npx live-server --port=3001 --host=0.0.0.0 --no-browser",
+    "install-deps": "npm install && cd server && npm install",
+    "test": "node test-phase1.js",
+    "test-integration": "echo \"Phase 1 Integration Testing:\" && echo \"1. Start server: npm start\" && echo \"2. Open computer: http://localhost:3000\" && echo \"3. Open phone: http://YOUR_IP:3001\" && echo \"4. Follow: PHASE1_TESTING.md\"",
+    "setup": "npm run install-deps && npm run test"
+  },
+  "keywords": ["ultrasonic", "audio", "pairing", "websocket", "cross-device"],
+  "author": "Riyadh Drebika",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.14.0"
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0",
+    "live-server": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

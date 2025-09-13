@@ -1,0 +1,35 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Coverage / build
+coverage/
+dist/
+build/
+.parcel-cache/
+
+# Editors
+.idea/
+.vscode/
+
+# Misc
+.cache/
+.tmp/
+tmp/
+
+

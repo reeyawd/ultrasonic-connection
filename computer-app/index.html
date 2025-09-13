@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultrasonic Pairing - Computer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>🖥️ Computer - Ultrasonic Pairing</h1>
+            <p>Ready to pair with your mobile device</p>
+        </header>
+
+        <!-- Network Status Panel -->
+        <div class="network-status" id="networkStatus">
+            <div class="status-header">
+                <h3>🌐 Network Status</h3>
+                <div class="status-indicator" id="serverStatus">
+                    <span class="status-dot offline"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+            </div>
+            
+            <div class="network-info" id="networkInfo">
+                <div class="info-item">
+                    <label>Local IP:</label>
+                    <span id="localIP" class="ip-address">Detecting...</span>
+                </div>
+                <div class="info-item">
+                    <label>WebSocket URL:</label>
+                    <span id="websocketURL" class="websocket-url">ws://...</span>
+                </div>
+                <div class="info-item">
+                    <label>Connected Devices:</label>
+                    <span id="deviceCount" class="device-count">0</span>
+                </div>
+            </div>
+
+            <div class="connection-actions">
+                <button id="showQRBtn" class="btn btn-primary" disabled>
+                    📱 Show QR Code
+                </button>
+                <button id="copyURLBtn" class="btn btn-secondary" disabled>
+                    📋 Copy URL
+                </button>
+                <button id="copyPhoneURLBtn" class="btn btn-secondary" disabled>
+                    📋 Copy Phone URL
+                </button>
+            </div>
+        </div>
+
+        <!-- Pairing Section -->
+        <div class="pairing-section">
+            <h3>🎵 Audio Pairing</h3>
+            <p>Click to start broadcasting pairing signal to nearby devices</p>
+            
+            <div class="pairing-controls">
+                <button id="startPairingBtn" class="btn btn-large btn-success" disabled>
+                    Start Pairing
+                </button>
+                <button id="stopPairingBtn" class="btn btn-large btn-danger" style="display: none;">
+                    Stop Pairing
+                </button>
+            </div>
+
+            <div class="pairing-status" id="pairingStatus">
+                <p>Ready to start pairing...</p>
+            </div>
+        </div>
+
+        <!-- Connected Devices -->
+        <div class="connected-devices" id="connectedDevices">
+            <h3>📱 Connected Devices</h3>
+            <div class="device-list" id="deviceList">
+                <p class="no-devices">No devices connected yet</p>
+            </div>
+        </div>
+
+        <!-- Demo Area -->
+        <div class="demo-area" id="demoArea">
+            <h3>🎮 Control Demo</h3>
+            <p>This area will respond to commands from your paired phone</p>
+            <div class="demo-display" id="demoDisplay">
+                <div class="demo-content">
+                    <span>Ready for commands</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Command Log -->
+        <div class="command-log" id="commandLog">
+            <h4>📋 Command Log</h4>
+            <div class="log-entries" id="logEntries">
+                <p class="log-entry info">Application started</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div class="modal-overlay" id="qrModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📱 Scan to Connect</h3>
+                <button class="modal-close" id="closeQRModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="qr-code-container" id="qrCodeContainer">
+                    <div class="qr-loading">Generating QR code...</div>
+                </div>
+                <div class="manual-connection">
+                    <p><strong>Manual Connection:</strong></p>
+                    <p>Open phone app and enter:</p>
+                    <code id="manualConnectionURL">ws://...</code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript modules -->
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
+
